@@ -1,0 +1,8 @@
+import { FullConfig } from '@playwright/test';
+import { logger } from './src/core/logger';
+
+async function globalTeardown(_config: FullConfig) {
+  logger.info('Global teardown completed');
+}
+
+export default globalTeardown;

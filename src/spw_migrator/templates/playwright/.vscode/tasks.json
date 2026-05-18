@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Migration: typecheck",
+      "type": "shell",
+      "command": "npm run typecheck",
+      "group": "build",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Migration: collect diagnostics for Copilot",
+      "type": "shell",
+      "command": "npm run compile:fix-context",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Migration: Playwright list tests",
+      "type": "shell",
+      "command": "npx playwright test --list",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

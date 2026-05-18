@@ -1,0 +1,6 @@
+import fs from 'fs';
+import YAML from 'yaml';
+
+export function readYaml<T = unknown>(path: string): T {
+  return YAML.parse(fs.readFileSync(path, 'utf-8')) as T;
+}

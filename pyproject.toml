@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selenium-playwright-rag-migrator"
+version = "1.1.0"
+description = "RAG/LLM agent for Selenium Java to Playwright TypeScript migration"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.99.0",
+    "python-dotenv>=1.0.1",
+    "typer>=0.16.0,<0.26.0",
+    "click>=8.1.7,<9",
+    "shellingham>=1.5.4",
+    "rich>=13.9.4",
+    "pydantic>=2.8.2",
+    "numpy>=1.26.4",
+    "scikit-learn>=1.5.1",
+    "rank-bm25>=0.2.2",
+    "javalang>=0.13.0",
+    "jinja2>=3.1.4",
+    "pyyaml>=6.0.2",
+    "pathspec>=0.12.1",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+spw = "spw_migrator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spw_migrator = ["templates/playwright/**/*"]

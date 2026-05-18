@@ -1,0 +1,8 @@
+import { FullConfig } from '@playwright/test';
+import { logger } from './src/core/logger';
+
+async function globalSetup(_config: FullConfig) {
+  logger.info('Global setup started');
+}
+
+export default globalSetup;

@@ -1,0 +1,43 @@
+{
+  "name": "{{ project_name }}",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "compile:fix-context": "node scripts/collect-diagnostics.mjs",
+    "copilot:repair-prompt": "node scripts/collect-diagnostics.mjs && echo Open .github/prompts/fix-migration-errors.prompt.md in VS Code Copilot Chat",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@playwright/test": "latest",
+    "allure-playwright": "latest",
+    "allure-js-commons": "latest",
+    "axios": "latest",
+    "dotenv": "latest",
+    "pino": "latest",
+    "pino-pretty": "latest",
+    "yaml": "latest",
+    "pg": "latest",
+    "mysql2": "latest",
+    "mssql": "latest",
+    "oracledb": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/pg": "latest",
+    "@types/mssql": "latest",
+    "typescript": "latest",
+    "ts-node": "latest",
+    "eslint": "latest",
+    "prettier": "latest",
+    "allure-commandline": "latest"
+  }
+}

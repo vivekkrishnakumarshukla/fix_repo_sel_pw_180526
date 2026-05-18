@@ -1,0 +1,69 @@
+import { Config } from '../config';
+
+export type DbRow = Record<string, unknown>;
+
+export class DbClient {
+  private client: any;
+
+  async connect(): Promise<void> {
+    const type = Config.db.type.toLowerCase();
+    if (type === 'postgres') {
+      const { Client } = await import('pg');
+      this.client = new Client(Config.db);
+      await this.client.connect();
+      return;
+    }
+    if (type === 'mysql') {
+      const mysql = await import('mysql2/promise');
+      this.client = await mysql.createConnection({
+        host: Config.db.host,
+        port: Config.db.port,
+        database: Config.db.database,
+        user: Config.db.user,
+        password: Config.db.password
+      });
+      return;
+    }
+    if (type === 'mssql') {
+      const sql = await import('mssql');
+      this.client = await sql.connect({
+        server: Config.db.host,
+        port: Config.db.port,
+        database: Config.db.database,
+        user: Config.db.user,
+        password: Config.db.password,
+        options: { trustServerCertificate: true }
+      });
+      return;
+    }
+    if (type === 'oracle') {
+      const oracledb = await import('oracledb');
+      this.client = await oracledb.getConnection({
+        user: Config.db.user,
+        password: Config.db.password,
+        connectString: `${Config.db.host}:${Config.db.port}/${Config.db.database}`
+      });
+      return;
+    }
+    throw new Error(`Unsupported DB_TYPE: ${type}`);
+  }
+
+  async query<T extends DbRow = DbRow>(sqlText: string, params: unknown[] = []): Promise<T[]> {
+    if (!this.client) await this.connect();
+    const type = Config.db.type.toLowerCase();
+    if (type === 'postgres') return (await this.client.query(sqlText, params)).rows;
+    if (type === 'mysql') return (await this.client.execute(sqlText, params))[0] as T[];
+    if (type === 'mssql') return (await this.client.request().query(sqlText)).recordset as T[];
+    if (type === 'oracle') {
+      const oracledb = await import('oracledb');
+      return (await this.client.execute(sqlText, params, { outFormat: oracledb.OUT_FORMAT_OBJECT })).rows as T[];
+    }
+    return [];
+  }
+
+  async close(): Promise<void> {
+    if (!this.client) return;
+    if (typeof this.client.end === 'function') await this.client.end();
+    else if (typeof this.client.close === 'function') await this.client.close();
+  }
+}

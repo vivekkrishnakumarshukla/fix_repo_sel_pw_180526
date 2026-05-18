@@ -1,0 +1,45 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { logger } from './logger';
+
+export class BasePage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  locator(selector: string): Locator {
+    return this.page.locator(selector);
+  }
+
+  async goto(url: string): Promise<void> {
+    logger.info({ url }, 'Navigating');
+    await this.page.goto(url);
+  }
+
+  async click(target: Locator | string): Promise<void> {
+    const locator = typeof target === 'string' ? this.page.locator(target) : target;
+    await expect(locator).toBeVisible();
+    await locator.click();
+  }
+
+  async fill(target: Locator | string, value: string): Promise<void> {
+    const locator = typeof target === 'string' ? this.page.locator(target) : target;
+    await expect(locator).toBeVisible();
+    await locator.fill(value);
+  }
+
+  async expectVisible(target: Locator | string): Promise<void> {
+    const locator = typeof target === 'string' ? this.page.locator(target) : target;
+    await expect(locator).toBeVisible();
+  }
+
+  async expectText(target: Locator | string, text: string | RegExp): Promise<void> {
+    const locator = typeof target === 'string' ? this.page.locator(target) : target;
+    await expect(locator).toHaveText(text);
+  }
+
+  async waitForNetworkIdle(): Promise<void> {
+    await this.page.waitForLoadState('networkidle');
+  }
+}

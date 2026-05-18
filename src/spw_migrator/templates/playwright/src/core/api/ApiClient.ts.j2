@@ -1,0 +1,34 @@
+import { request, type APIRequestContext, expect } from '@playwright/test';
+import { Config } from '../config';
+
+export class ApiClient {
+  private context?: APIRequestContext;
+
+  async init(headers: Record<string, string> = {}): Promise<void> {
+    this.context = await request.newContext({
+      baseURL: Config.apiBaseUrl,
+      extraHTTPHeaders: {
+        ...(Config.apiToken ? { Authorization: `Bearer ${Config.apiToken}` } : {}),
+        ...headers
+      }
+    });
+  }
+
+  async get(path: string) {
+    if (!this.context) await this.init();
+    const response = await this.context!.get(path);
+    expect(response.ok()).toBeTruthy();
+    return response;
+  }
+
+  async post(path: string, data: unknown) {
+    if (!this.context) await this.init();
+    const response = await this.context!.post(path, { data });
+    expect(response.ok()).toBeTruthy();
+    return response;
+  }
+
+  async dispose(): Promise<void> {
+    await this.context?.dispose();
+  }
+}
